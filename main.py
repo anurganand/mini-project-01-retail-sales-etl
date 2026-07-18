@@ -1,18 +1,43 @@
 from src.extract import extract_data
-from src.validate import check_missing_values
+from src.validate import (
+    check_missing_values,
+    check_duplicate_orders,
+    check_invalid_quantity,
+    check_invalid_price,
+)
 
 
 def main():
     file_path = "data/raw/retail_sales.csv"
 
+    # Extract
     df = extract_data(file_path)
+
+    # Validations
     missing_values = check_missing_values(df)
-    
-    print("\nMissing Values Report")
+    duplicate_orders = check_duplicate_orders(df)
+    invalid_quantity = check_invalid_quantity(df)
+    invalid_price = check_invalid_price(df)
+
+    # Validation Reports
+    print("\n" + "=" * 50)
+    print("VALIDATION REPORT")
+    print("=" * 50)
+
+    print("\n1. Missing Values Report")
     print(missing_values)
 
+    print("\n2. Duplicate Orders Report")
+    print(duplicate_orders)
 
-    print("=" * 50)
+    print("\n3. Invalid Quantity Report")
+    print(invalid_quantity)
+
+    print("\n4. Invalid Price Report")
+    print(invalid_price)
+
+    # Dataset Summary
+    print("\n" + "=" * 50)
     print("RETAIL SALES DATASET REPORT")
     print("=" * 50)
 
@@ -29,7 +54,7 @@ def main():
     print(df.columns)
 
     print("\n5. Dataset Information")
-    print(df.info())
+    df.info()
 
 
 if __name__ == "__main__":
