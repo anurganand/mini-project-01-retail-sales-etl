@@ -1,4 +1,8 @@
 from src.extract import extract_data
+from src.transform import (
+    convert_order_date,
+    standardize_text_columns,
+)
 from src.validate import (
     check_missing_values,
     check_duplicate_orders,
@@ -10,16 +14,28 @@ from src.validate import (
 def main():
     file_path = "data/raw/retail_sales.csv"
 
+    # ==========================
     # Extract
+    # ==========================
     df = extract_data(file_path)
 
-    # Validations
+    # ==========================
+    # Transform
+    # ==========================
+    df = convert_order_date(df)
+    df = standardize_text_columns(df)
+
+    # ==========================
+    # Validate
+    # ==========================
     missing_values = check_missing_values(df)
     duplicate_orders = check_duplicate_orders(df)
     invalid_quantity = check_invalid_quantity(df)
     invalid_price = check_invalid_price(df)
 
-    # Validation Reports
+    # ==========================
+    # Validation Report
+    # ==========================
     print("\n" + "=" * 50)
     print("VALIDATION REPORT")
     print("=" * 50)
@@ -36,7 +52,9 @@ def main():
     print("\n4. Invalid Price Report")
     print(invalid_price)
 
+    # ==========================
     # Dataset Summary
+    # ==========================
     print("\n" + "=" * 50)
     print("RETAIL SALES DATASET REPORT")
     print("=" * 50)
