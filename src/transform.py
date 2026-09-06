@@ -11,6 +11,12 @@ def convert_order_date(df):
     )
     return df
 
+def remove_empty_rows(df):
+    """
+    Remove rows where all columns are null.
+    """
+    df = df.dropna(how="all")
+    return df
 
 def standardize_text_columns(df):
     """

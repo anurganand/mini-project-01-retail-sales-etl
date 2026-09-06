@@ -9,4 +9,4 @@ order_id,customer_name,product,category,quantity,price,order_date
 1008,Olivia,Headphones,Electronics,2,3500,04-07-2026
 1009,James,Printer,Electronics,1,8000,05-07-2026
 1010,Charlotte,Office Chair,Furniture,1,11000,05-07-2026
-1003,Bob,Chair,Furniture,1,5000,02-07-2026
+1011,Rahul,Tablet,Electronics,1,30000,06-07-2026
